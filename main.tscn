@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://q0p4p3r4y6sy" path="res://Floor.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://ctrdm5es36kt8" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://8l877yurgwlk" path="res://wall.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://u7du340cln1f" path="res://block.tscn" id="4_lquwl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -27,4 +29,26 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33068907, 0, 2.5023594)
 
 [node name="Player" parent="." unique_id=1767465498 instance=ExtResource("2_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.798, 0.8104534, -1.505)
+transform = Transform3D(-0.9907558, 0, -0.13565768, 0, 1, 0, 0.13565768, 0, -0.9907558, -1.798, 0.8104534, -1.505)
+
+[node name="wall" parent="." unique_id=2069316666 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5928507, -0.06704569, 6.7956114)
+size = Vector3(8.893555, 4.8536377, 0.5)
+
+[node name="wall2" parent="." unique_id=1341292013 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.426401, 4.424037, 6.7956114)
+size = Vector3(8.893555, 4.8536377, 0.5)
+
+[node name="wall3" parent="." unique_id=1137633351 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(0.81437635, -0.5701323, 0.108352914, -0.03995818, 0.13117722, 0.9905533, -0.57895994, -0.8110127, 0.08404617, -9.551501, 2.4339285, 5.0660563)
+size = Vector3(8.893555, 4.8536377, 0.5)
+
+[node name="block" parent="." unique_id=724638948 instance=ExtResource("4_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1793017, -2.3169975, 0.25550365)
+
+[node name="block2" parent="." unique_id=676496359 instance=ExtResource("4_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2809753, 0.102062464, 4.3240614)
+
+[node name="block3" parent="." unique_id=1779422547 instance=ExtResource("4_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2588916, -1.167367, 4.054652)
+size = Vector3(5.8408203, 1, 2.5388184)
