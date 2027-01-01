@@ -5,6 +5,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q6ald"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_onrkg"]
+size = Vector3(0.05, 0.05, 1)
+
 [node name="Player" type="CharacterBody3D" unique_id=1767465498]
 script = ExtResource("1_4flbx")
 
@@ -12,9 +15,18 @@ script = ExtResource("1_4flbx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.067, 0.25459266, 0.033145174)
 shape = SubResource("CapsuleShape3D_q6ald")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1877734060]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80894315, -0.14807916)
+[node name="CharacterModel" parent="." unique_id=512023259 instance=ExtResource("2_onrkg")]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=178353110]
+transform = Transform3D(0.99999845, -0.0017453283, 0, 0.0016858577, 0.9659243, 0.25881904, -0.0004517242, -0.25881866, 0.9659258, 0.8, 0, -15)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=684941702]
+spring_length = 5.0
+margin = 0.02
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1877734060]
 current = true
 fov = 54.4
 
-[node name="CharacterModel" parent="." unique_id=512023259 instance=ExtResource("2_onrkg")]
+[node name="Cable" type="MeshInstance3D" parent="." unique_id=1423241359]
+mesh = SubResource("BoxMesh_onrkg")
