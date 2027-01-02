@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://bridge_area_big.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://ctrdm5es36kt8" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" path="res://delivery.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" path="res://wind_draft.tscn" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -30,3 +31,10 @@ transform = Transform3D(-0.9907558, 0, -0.13565768, 0, 1, 0, 0.13565768, 0, -0.9
 [node name="BridgeArea" parent="." unique_id=280366424 instance=ExtResource("2_1bvp3")]
 
 [node name="Delivery" parent="." unique_id=1322083626 instance=ExtResource("3_h2yge")]
+
+[node name="WindDraft" parent="." unique_id=1614230802 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, -81)
+
+[node name="WindDraft2" parent="." unique_id=525421679 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 0.10452842, 0.9945219, 0, -0.9945219, 0.10452842, 13.838385, 7.351847, -36.73545)
+pulsing = true
