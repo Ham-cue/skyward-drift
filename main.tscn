@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://c7qccroephtvs"]
 
-[ext_resource type="PackedScene" uid="uid://q0p4p3r4y6sy" path="res://Floor.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" path="res://bridge_area_big.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://ctrdm5es36kt8" path="res://player.tscn" id="2_h2yge"]
-[ext_resource type="PackedScene" uid="uid://8l877yurgwlk" path="res://wall.tscn" id="3_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://u7du340cln1f" path="res://block.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" path="res://delivery.tscn" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,9 +15,6 @@ sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
 background_mode = 2
 sky = SubResource("Sky_h2yge")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
-albedo_color = Color(0.21652663, 0.88012123, 1, 1)
-
 [node name="Node3D" type="Node3D" unique_id=1288386304]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1216913525]
@@ -28,48 +24,9 @@ environment = SubResource("Environment_1bvp3")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Floor" parent="." unique_id=1262173854 instance=ExtResource("1_0xm2m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33068907, 0, 2.5023594)
-
 [node name="Player" parent="." unique_id=1767465498 instance=ExtResource("2_h2yge")]
-transform = Transform3D(-0.9907558, 0, -0.13565768, 0, 1, 0, 0.13565768, 0, -0.9907558, 0.2648033, 4.493288, -35.1049)
+transform = Transform3D(-0.9907558, 0, -0.13565768, 0, 1, 0, 0.13565768, 0, -0.9907558, 0, 2, 0)
 
-[node name="wall" parent="." unique_id=2069316666 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5928507, -0.06704569, 6.7956114)
-size = Vector3(8.893555, 4.8536377, 0.5)
+[node name="BridgeArea" parent="." unique_id=280366424 instance=ExtResource("2_1bvp3")]
 
-[node name="wall2" parent="." unique_id=1341292013 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.426401, 4.424037, 6.7956114)
-size = Vector3(8.893555, 4.8536377, 0.5)
-
-[node name="wall3" parent="." unique_id=1137633351 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(0.81437635, -0.5701323, 0.108352914, -0.03995818, 0.13117722, 0.9905533, -0.57895994, -0.8110127, 0.08404617, -9.551501, 2.4339285, 5.0660563)
-size = Vector3(8.893555, 4.8536377, 0.5)
-
-[node name="wall5" parent="." unique_id=1672670950 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(0.99812233, -0.040819198, 0.045669094, -0.039958183, 0.13117719, 0.99055326, -0.04642433, -0.99051803, 0.12929982, 10.7716, 2.4339285, -1.89049)
-size = Vector3(8.893555, 4.8536377, 0.5)
-
-[node name="wall7" parent="." unique_id=156476882 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(0.99812233, -0.040819198, 0.045669094, -0.039958183, 0.13117719, 0.99055326, -0.04642433, -0.99051803, 0.12929982, 7.408649, 22.91348, -5.941587)
-size = Vector3(20.894043, 13.575378, 0.34326172)
-
-[node name="wall4" parent="." unique_id=1953756028 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(0.11250563, -0.19717954, -0.9738905, 0.99362886, 0.028898418, 0.108934835, 0.0066643953, -0.9799413, 0.1991745, 10.439438, 2.1724925, -9.888296)
-size = Vector3(13, 15.568359, 0.001)
-material = SubResource("StandardMaterial3D_onrkg")
-
-[node name="wall6" parent="." unique_id=291737893 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(0.11250563, -0.19717954, -0.9738905, 0.99362886, 0.028898418, 0.108934835, 0.0066643953, -0.9799413, 0.1991745, 8.263701, 24.946941, -13.133297)
-size = Vector3(9.390137, 15.568359, 0.001)
-material = SubResource("StandardMaterial3D_onrkg")
-
-[node name="block" parent="." unique_id=724638948 instance=ExtResource("4_lquwl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1793017, -2.3169975, 0.25550365)
-
-[node name="block2" parent="." unique_id=676496359 instance=ExtResource("4_lquwl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2809753, 0.102062464, 4.3240614)
-
-[node name="block3" parent="." unique_id=1779422547 instance=ExtResource("4_lquwl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2588916, -1.167367, 4.054652)
-size = Vector3(5.8408203, 1, 2.5388184)
+[node name="Delivery" parent="." unique_id=1322083626 instance=ExtResource("3_h2yge")]

@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://time_trial.gd" id="script"]
+
+[sub_resource type="BoxShape3D" id="startshape"]
+size = Vector3(6, 4, 6)
+
+[sub_resource type="BoxMesh" id="startmesh"]
+size = Vector3(6, 0.1, 6)
+
+[sub_resource type="SphereShape3D" id="ringshape"]
+radius = 3.0
+
+[sub_resource type="TorusMesh" id="ringmesh"]
+inner_radius = 2.7
+outer_radius = 3.0
+
+[node name="TimeTrial" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Start" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4)
+collision_mask = 3
+
+[node name="Shape" type="CollisionShape3D" parent="Start"]
+shape = SubResource("startshape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Start"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9, 0)
+mesh = SubResource("startmesh")
+
+[node name="Ring1" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -32)
+collision_mask = 3
+
+[node name="Shape" type="CollisionShape3D" parent="Ring1"]
+shape = SubResource("ringshape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ring1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("ringmesh")
+
+[node name="Ring2" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -75)
+collision_mask = 3
+
+[node name="Shape" type="CollisionShape3D" parent="Ring2"]
+shape = SubResource("ringshape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ring2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("ringmesh")
+
+[node name="Ring3" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -96)
+collision_mask = 3
+
+[node name="Shape" type="CollisionShape3D" parent="Ring3"]
+shape = SubResource("ringshape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ring3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("ringmesh")
+
+[node name="Finish" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -120)
+collision_mask = 3
+
+[node name="Shape" type="CollisionShape3D" parent="Finish"]
+shape = SubResource("ringshape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Finish"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("ringmesh")

@@ -2,15 +2,19 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 const SPRINT_SPEED = 9.0
+const VAULT_REACH = 2.0      # how far ahead to look for obstacles
+const VAULT_MAX_HEIGHT = 1.5
 const JUMP_VELOCITY = 4.5
 const GROUND_ACCEL = 50.0
 const AIR_ACCEL = 8.0
 const GRAPPLE_RANGE = 40.0
-const GRAPPLE_PULL = 30.0
-const MAX_GRAPPLE_SPEED = 20.0
+const GRAPPLE_PULL = 40.0
+const MAX_GRAPPLE_SPEED = 28.0
+const RELEASE_BOOST = 6.0    # upward pop when you let go of the grapple
+const BOOST_COOLDOWN = 0.3   # stops spam clicking to climb
 const MOUSE_SENSITIVITY = 0.002
 const GLIDE_GRAVITY = 12.0   # how fast diving builds speed
-const GLIDE_DRAG = 0.005     # higher loses speed faster
+const GLIDE_DRAG = 0.002     # higher loses speed faster
 const GLIDE_TURN = 25.0      # how quickly you change direction
 const STALL_SPEED = 8.0      # slower than this and the nose drops
 const MAX_GLIDE_SPEED = 35.0
@@ -29,6 +33,8 @@ var attached := false
 var surface_normal := Vector3.UP
 var attach_cooldown := 0.0
 var wing_open := false
+var running := false
+var boost_wait := 0.0
 
 
 func _ready() -> void:
@@ -38,10 +44,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Pressing Shift while already in the air opens the wingsuit.
+	# Shift toggles running.
 	if event is InputEventKey and event.physical_keycode == KEY_SHIFT and event.pressed and not event.echo:
-		if not is_on_floor():
-			wing_open = true
+		running = not running
 
 	# F activates the boots. Press again to switch off early.
 	if event is InputEventKey and event.physical_keycode == KEY_F and event.pressed and not event.echo:
@@ -56,6 +61,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.pressed:
 			try_grapple(event.position)
 		else:
+			if grappling and not is_on_floor() and boost_wait <= 0.0:
+				velocity.y += RELEASE_BOOST
+				boost_wait = BOOST_COOLDOWN
 			grappling = false
 
 	# Hold right click and drag to look around.
@@ -86,6 +94,7 @@ func try_grapple(screen_pos: Vector2) -> void:
 
 func _physics_process(delta: float) -> void:
 	attach_cooldown -= delta
+	boost_wait -= delta
 
 	# The timer pauses while you're stuck to a wall or ceiling.
 	var on_wall := attached and surface_normal.dot(Vector3.UP) < 0.7
@@ -116,9 +125,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	# Hold Shift after pressing it mid-air to glide. Look down to dive, up to climb.
-	if not Input.is_physical_key_pressed(KEY_SHIFT) or is_on_floor():
+	# Press jump in the air to open or close the wingsuit. Look down to dive, up to climb.
+	if is_on_floor():
 		wing_open = false
+	elif Input.is_action_just_pressed("ui_accept"):
+		wing_open = not wing_open
 	var gliding := wing_open and not grappling
 
 	if grappling:
@@ -160,6 +171,29 @@ func glide(delta: float) -> void:
 	velocity = velocity.move_toward(look * speed, GLIDE_TURN * delta)
 
 
+# Hop over low obstacles when running into them.
+func try_vault(direction: Vector3) -> void:
+	var feet := global_position - Vector3.UP * HALF_HEIGHT
+
+	var low := feet + Vector3.UP * 0.3
+	var low_hit := ray(low, low + direction * VAULT_REACH)
+	if not low_hit or absf(low_hit.normal.y) > 0.3:
+		return  # nothing there, or it's a slope
+
+	var high := feet + Vector3.UP * VAULT_MAX_HEIGHT
+	if ray(high, high + direction * (VAULT_REACH + 0.5)):
+		return  # too tall
+
+	var above: Vector3 = low_hit.position + direction * 0.1
+	above.y = feet.y + VAULT_MAX_HEIGHT
+	var top := ray(above, Vector3(above.x, feet.y, above.z))
+	if not top:
+		return
+
+	var height: float = top.position.y - feet.y
+	velocity.y = sqrt(2.0 * get_gravity().length() * (height + 0.3))
+
+
 func walk(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -168,10 +202,19 @@ func walk(delta: float) -> void:
 	if not is_on_floor() and direction == Vector3.ZERO:
 		return
 
+	if running and is_on_floor() and direction != Vector3.ZERO:
+		try_vault(direction)
+
 	var accel := GROUND_ACCEL if is_on_floor() else AIR_ACCEL
-	var top_speed := SPRINT_SPEED if Input.is_physical_key_pressed(KEY_SHIFT) else SPEED
-	velocity.x = move_toward(velocity.x, direction.x * top_speed, accel * delta)
-	velocity.z = move_toward(velocity.z, direction.z * top_speed, accel * delta)
+	var top_speed := SPRINT_SPEED if running else SPEED
+	var flat := Vector2(velocity.x, velocity.z)
+	var wanted := Vector2(direction.x, direction.z) * top_speed
+	# Flying faster than you can run: steer without slowing down.
+	if not is_on_floor() and flat.length() > top_speed and flat.dot(wanted) > 0.0:
+		wanted = wanted.normalized() * flat.length()
+	flat = flat.move_toward(wanted, accel * delta)
+	velocity.x = flat.x
+	velocity.z = flat.y
 
 
 func update_cable() -> void:
@@ -184,6 +227,20 @@ func update_cable() -> void:
 		up = Vector3.RIGHT
 	$Cable.look_at(grapple_point, up)
 	$Cable.scale.z = global_position.distance_to(grapple_point)
+
+
+# Puts the player back somewhere with all movement reset.
+func respawn(spot: Vector3) -> void:
+	global_transform = Transform3D(Basis(), spot)
+	velocity = Vector3.ZERO
+	boost_wait = 0.0
+	grappling = false
+	wing_open = false
+	running = false
+	boots_on = false
+	detach()
+	update_cable()
+	$CharacterModel.rotation.x = 0.0
 
 
 # ---------- Magnetic boots ----------
@@ -245,7 +302,7 @@ func detach() -> void:
 func magnetic_move(delta: float, move_dir: Vector3) -> void:
 	align_to(surface_normal, delta)
 	var speed := BOOT_SPEED
-	if Input.is_physical_key_pressed(KEY_SHIFT):
+	if running:
 		speed = SPRINT_SPEED
 	if grappling:
 		speed = WALL_REEL_SPEED

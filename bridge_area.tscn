@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="ground"]
+albedo_color = Color(0.25, 0.25, 0.27, 1)
+
+[sub_resource type="StandardMaterial3D" id="concrete"]
+albedo_color = Color(0.6, 0.6, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="tower"]
+albedo_color = Color(0.35, 0.45, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.9, 0.65, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="sign"]
+albedo_color = Color(0.85, 0.25, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="bin"]
+albedo_color = Color(0.15, 0.45, 0.25, 1)
+
+[node name="BridgeArea" type="Node3D"]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -35)
+use_collision = true
+size = Vector3(60, 1, 100)
+material = SubResource("ground")
+
+[node name="DeckNear" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -25)
+use_collision = true
+size = Vector3(8, 1, 20)
+material = SubResource("concrete")
+
+[node name="DeckFar" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -59)
+use_collision = true
+size = Vector3(8, 1, 20)
+material = SubResource("concrete")
+
+[node name="Pillar1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -18)
+use_collision = true
+size = Vector3(2, 7, 2)
+material = SubResource("concrete")
+
+[node name="Pillar2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -32)
+use_collision = true
+size = Vector3(2, 7, 2)
+material = SubResource("concrete")
+
+[node name="Pillar3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -52)
+use_collision = true
+size = Vector3(2, 7, 2)
+material = SubResource("concrete")
+
+[node name="Pillar4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -66)
+use_collision = true
+size = Vector3(2, 7, 2)
+material = SubResource("concrete")
+
+[node name="GapPostL" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 8, -42)
+use_collision = true
+size = Vector3(1, 16, 1)
+material = SubResource("steel")
+
+[node name="GapPostR" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 8, -42)
+use_collision = true
+size = Vector3(1, 16, 1)
+material = SubResource("steel")
+
+[node name="GapBeam" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.5, -42)
+use_collision = true
+size = Vector3(13, 1, 2)
+material = SubResource("steel")
+
+[node name="Tower1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 10.0, -10)
+use_collision = true
+size = Vector3(6, 20, 6)
+material = SubResource("tower")
+
+[node name="Tower2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 14.0, -26)
+use_collision = true
+size = Vector3(6, 28, 6)
+material = SubResource("tower")
+
+[node name="Tower3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 12.0, -50)
+use_collision = true
+size = Vector3(6, 24, 6)
+material = SubResource("tower")
+
+[node name="Tower4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 9.0, -66)
+use_collision = true
+size = Vector3(6, 18, 6)
+material = SubResource("tower")
+
+[node name="BillboardPost1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.5, -8)
+use_collision = true
+size = Vector3(0.5, 5, 0.5)
+material = SubResource("steel")
+
+[node name="Billboard1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 7, -8)
+use_collision = true
+size = Vector3(8, 4, 0.4)
+material = SubResource("sign")
+
+[node name="BillboardPost2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.5, -32)
+use_collision = true
+size = Vector3(0.5, 5, 0.5)
+material = SubResource("steel")
+
+[node name="Billboard2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 7, -32)
+use_collision = true
+size = Vector3(8, 4, 0.4)
+material = SubResource("sign")
+
+[node name="TrashCan1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.55, -6)
+use_collision = true
+radius = 0.4
+height = 1.1
+material = SubResource("bin")
+
+[node name="TrashCan2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.55, -9)
+use_collision = true
+radius = 0.4
+height = 1.1
+material = SubResource("bin")
+
+[node name="TrashCan3" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -13)
+use_collision = true
+radius = 0.4
+height = 1.1
+material = SubResource("bin")
+
+[node name="TrashCan4" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, -14)
+use_collision = true
+radius = 0.4
+height = 1.1
+material = SubResource("bin")
+
+[node name="TrashCan5" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.55, -5)
+use_collision = true
+radius = 0.4
+height = 1.1
+material = SubResource("bin")
